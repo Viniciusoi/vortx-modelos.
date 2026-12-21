@@ -69,7 +69,7 @@ async function loadCatalog(){
    const response=await fetch(url,{cache:"no-store"});
    if(!response.ok)throw Error("HTTP "+response.status+" ao carregar "+url);
    const data=await response.json();
-   if(!Array.isArray(data.models)||data.total!==800||data.models.length!==800)throw Error("Catálogo público inválido");
+   if(!Array.isArray(data.models)||data.total!==1000||data.models.length!==1000)throw Error("Catálogo público inválido");
    templates=data.models;
    $("total").textContent=templates.length.toLocaleString("pt-BR");
    $("types").textContent=new Set(templates.map(t=>t.tipo)).size;
