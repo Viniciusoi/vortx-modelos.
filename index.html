@@ -30,7 +30,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;ma
 </main>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="modal"><div class="modalhead"><div><div class="number" id="modalnumber"></div><h2 id="modalname"></h2><div class="tag" id="modaltype"></div></div><button class="close" id="close" aria-label="Fechar">×</button></div><div class="modalbody"><p class="modaldesc" id="modaldesc"></p><div class="actions"><button class="action primary" id="copy">Copiar estrutura JSON</button><button class="action" id="download">Baixar modelo JSON</button></div><div class="sectiontitle">Cargos do servidor</div><div class="roles" id="roles"></div><div class="sectiontitle">Categorias e canais</div><div class="categories" id="categories"></div></div></div></div>
 <script>
-let templates=[],active=null;\nconst PLAN_NAMES={classicos:"Clássico",basico:"Básico",intermediario:"Intermediário",completo:"Completo",premium:"Premium"};
+let templates=[],active=null;
+const PLAN_NAMES={classicos:"Clássico",basico:"Básico",intermediario:"Intermediário",completo:"Completo",premium:"Premium"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const styleNames=["Estilo ┃ Linha","Estilo ・ Ponto","Estilo 「」 Japonês","Estilo ✦ Estrela"];
