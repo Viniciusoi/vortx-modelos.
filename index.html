@@ -35,8 +35,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const styleNames=["Estilo ┃ Linha","Estilo ・ Ponto","Estilo 「」 Japonês","Estilo ✦ Estrela"];
 function render(){
- const q=$("search").value.trim().toLocaleLowerCase("pt-BR"),type=$("type").value,style=$("style").value;
- const found=templates.filter(t=>(!type||t.tipo===type)&&(!style||t.estilo===style)&&(!q||[t.nome,t.tipo,t.descricao,t.estilo,...t.cargos,...t.categorias.flatMap(c=>[c.nome,...c.canais.map(ch=>ch.nome)])].join(" ").toLocaleLowerCase("pt-BR").includes(q)));
+ const q=$("search").value.trim().toLocaleLowerCase("pt-BR"),plan=$("plan").value,type=$("type").value,style=$("style").value;
+ const found=templates.filter(t=>(!plan||t.plano===plan)&&(!type||t.tipo===type)&&(!style||t.estilo===style)&&(!q||[t.nome,t.tipo,t.descricao,t.estilo,...t.cargos,...t.categorias.flatMap(c=>[c.nome,...c.canais.map(ch=>ch.nome)])].join(" ").toLocaleLowerCase("pt-BR").includes(q)));
  $("count").textContent=found.length+" de "+templates.length+" modelos";
  $("grid").innerHTML=found.length?found.map(t=>{const channels=t.categorias.reduce((n,c)=>n+c.canais.length,0);return '<article class="card"><div class="cardtop"><span class="number">ID '+String(t.id).padStart(4,"0")+'</span><span class="tag">'+esc(PLAN_NAMES[t.plano]||t.plano||"Clássico")+'</span></div><h3>'+esc(t.nome)+'</h3><div class="desc">'+esc(t.descricao)+'</div><div class="mini"><span>♙ '+t.cargos.length+' cargos</span><span>▤ '+t.categorias.length+' categorias</span><span>▣ '+channels+' canais</span></div><button class="open" data-id="'+t.id+'">Ver modelo completo ↗</button></article>'}).join(""):'<div class="empty">Nenhum modelo encontrado. Tente outro termo ou filtro.</div>';
 }
