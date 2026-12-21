@@ -52,13 +52,28 @@ $("close").addEventListener("click",closeModel);$("overlay").addEventListener("c
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModel()});
 $("search").addEventListener("input",render);$("plan").addEventListener("change",render);$("type").addEventListener("change",render);$("style").addEventListener("change",render);
 $("copy").addEventListener("click",async()=>{if(!active)return;try{await navigator.clipboard.writeText(active.code);$("copy").textContent="Código copiado ✓"}catch{$("copy").textContent="Copie: "+active.code}});
-fetch("./models.json").then(r=>{if(!r.ok)throw Error("models.json");return r.json()}).then(data=>{
- if(!Array.isArray(data.models)||data.total!==800)throw Error("Catálogo público inválido");
- templates=data.models;
- $("total").textContent=templates.length.toLocaleString("pt-BR");
- $("types").textContent=new Set(templates.map(t=>t.tipo)).size;
- [...new Set(templates.map(t=>t.tipo))].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(v=>$("type").add(new Option(v,v)));
- [...new Set(templates.map(t=>t.estilo))].sort().forEach(v=>$("style").add(new Option(v,v)));
- render();
-}).catch(err=>{$("count").textContent="Não foi possível carregar o catálogo";$("grid").innerHTML='<div class="empty">Tente atualizar a página em instantes.</div>';console.error(err)});
+async function loadCatalog(){
+ const sources=[
+  new URL("models.json",document.baseURI).href,
+  "https://raw.githubusercontent.com/Viniciusoi/vortx-modelos./main/models.json"
+ ];
+ let lastError=null;
+ for(const url of [...new Set(sources)]){
+  try{
+   const response=await fetch(url,{cache:"no-store"});
+   if(!response.ok)throw Error("HTTP "+response.status+" ao carregar "+url);
+   const data=await response.json();
+   if(!Array.isArray(data.models)||data.total!==800||data.models.length!==800)throw Error("Catálogo público inválido");
+   templates=data.models;
+   $("total").textContent=templates.length.toLocaleString("pt-BR");
+   $("types").textContent=new Set(templates.map(t=>t.tipo)).size;
+   [...new Set(templates.map(t=>t.tipo))].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(v=>$("type").add(new Option(v,v)));
+   [...new Set(templates.map(t=>t.estilo))].sort().forEach(v=>$("style").add(new Option(v,v)));
+   render();
+   return;
+  }catch(error){lastError=error;console.warn("Falha ao carregar catálogo de",url,error);}
+ }
+ throw lastError||Error("Não foi possível carregar o catálogo");
+}
+loadCatalog().catch(err=>{$("count").textContent="Não foi possível carregar o catálogo";$("grid").innerHTML='<div class="empty">Tente atualizar a página em instantes.</div>';console.error(err)});
 </script></body></html>
